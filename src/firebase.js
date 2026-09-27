@@ -269,8 +269,8 @@ export async function showAppNotification(title, options = {}) {
 		const registration = await ensureNotificationServiceWorker();
 		if (!registration) return { shown: false, reason: "Notifications are unavailable on this browser." };
 		await registration.showNotification(title, {
-			icon: "/Wasteremovalreminder.png",
-			badge: "/Wasteremovalreminder.png",
+			icon: "/WasteRemovalReminder_icon_transparent.png",
+			badge: "/WasteRemovalReminder_icon_transparent.png",
 			...options
 		});
 		return { shown: true };

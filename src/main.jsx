@@ -379,7 +379,7 @@ function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <img className="brandLogo" src="/Wasteremovalreminder.png" alt="Waste Removal Reminder" />
+          <img className="brandLogo" src="/WasteRemovalReminder_logo_transparent.png" alt="Waste Removal Reminder" />
         </div>
         <div className="topActions">
           <button className="iconBtn" onClick={async()=>{ if(notificationPermission()==="granted"){ setPushNote("Notifications are already on."); return; } const result=await requestNotificationPermission(); setPushNote(result.granted?"Notifications are on.":result.message); }} title="Enable notifications"><Bell size={19}/></button>
@@ -614,7 +614,7 @@ function AuthView({onSignIn,onRegister,onForgotPassword}) {
   };
 
   if(forgot) return <div className="modalBackdrop"><div className="modal authModal">
-    <img className="authLogo" src="/Wasteremovalreminder.png" alt="Waste Removal Reminder"/>
+    <img className="authLogo" src="/WasteRemovalReminder_logo_transparent.png" alt="Waste Removal Reminder"/>
     <p className="eyebrow">SECURE ACCESS</p>
     <h2>Reset your password</h2>
     <form onSubmit={sendReset}>
@@ -627,7 +627,7 @@ function AuthView({onSignIn,onRegister,onForgotPassword}) {
   </div></div>;
 
   return <div className="modalBackdrop"><div className="modal authModal">
-    <img className="authLogo" src="/Wasteremovalreminder.png" alt="Waste Removal Reminder"/>
+    <img className="authLogo" src="/WasteRemovalReminder_logo_transparent.png" alt="Waste Removal Reminder"/>
     <p className="eyebrow">SECURE ACCESS</p>
     <h2>{register?"Register team member":"Staff sign in"}</h2>
     <form onSubmit={submit}>
