@@ -27,7 +27,15 @@ export default defineConfig({
         // Keep the worker at the root with its own name; only the app chunks go
         // into assets/ with content hashes.
         entryFileNames: chunkInfo =>
-          chunkInfo.name === "notification-sw" ? "notification-sw.js" : "assets/[name]-[hash].js"
+          chunkInfo.name === "notification-sw" ? "notification-sw.js" : "assets/[name]-[hash].js",
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("/firebase/") || id.includes("/@firebase/")) return "firebase";
+          if (id.includes("/react/") || id.includes("/react-dom/")) return "react";
+          if (id.includes("/html5-qrcode/")) return "scanner";
+          if (id.includes("/lucide-react/")) return "icons";
+          return "vendor";
+        }
       }
     }
   }
